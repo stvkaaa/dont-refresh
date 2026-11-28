@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DON'T REFRESH — Technical Spike</title>
+<style>
+  :root { --bg:#0e0f12; --fg:#d8dae0; --dim:#7c8190; --acc:#e0554f; --ok:#5fbf7a; --line:#23262d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  main { max-width:860px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:18px; margin:0 0 4px; letter-spacing:.08em; }
+  h2 { font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:.12em; margin:28px 0 10px; }
+  .sub { color:var(--dim); margin:0 0 20px; }
+  .game { border:1px solid var(--line); padding:18px; min-height:96px; font-size:17px; }
+  .game small { display:block; color:var(--dim); margin-top:10px; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .stat { border:1px solid var(--line); padding:10px 12px; }
+  .stat b { display:block; font-size:22px; color:var(--fg); }
+  .stat span { color:var(--dim); font-size:12px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; }
+  button { background:transparent; color:var(--fg); border:1px solid var(--dim); padding:7px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  button:hover { border-color:var(--fg); }
+  button.danger { border-color:var(--acc); color:var(--acc); }
+  #log { border:1px solid var(--line); padding:10px 12px; max-height:260px; overflow:auto; font-size:13px; }
+  #log div { padding:2px 0; border-bottom:1px dashed var(--line); }
+  #log time { color:var(--dim); margin-right:8px; }
+  .ok { color:var(--ok); } .bad { color:var(--acc); }
+  ol { padding-left:18px; color:var(--dim); font-size:13px; }
+  ol b { color:var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <h1>DON'T REFRESH — TECHNICAL SPIKE</h1>
+  <p class="sub">Halaman uji, bukan game. Tujuan: membuktikan bahwa refresh, pindah tab, kunjungan ulang, dan Back terdeteksi andal.</p>
+
+  <h2>Respons game (demo)</h2>
+  <div class="game" id="game">…<small id="gameSub"></small></div>
+
+  <h2>State tersimpan</h2>
+  <div class="grid">
+    <div class="stat"><b id="sVisits">0</b><span>kunjungan (visits)</span></div>
+    <div class="stat"><b id="sReloads">0</b><span>refresh (reloads)</span></div>
+    <div class="stat"><b id="sBack">0</b><span>back/forward</span></div>
+    <div class="stat"><b id="sAway">0</b><span>kali pergi dari tab</span></div>
+    <div class="stat"><b id="sAwayMs">0 d</b><span>total waktu pergi</span></div>
+    <div class="stat"><b id="sNav">-</b><span>tipe navigasi sesi ini</span></div>
+    <div class="stat"><b id="sStore">-</b><span>storage</span></div>
+  </div>
+
+  <h2>Kontrol uji</h2>
+  <div class="row">
+    <button id="bReload">Refresh lewat tombol (location.reload)</button>
+    <button id="bPush">Aktifkan trik pushState (uji Back)</button>
+    <button id="bReport">Salin laporan uji (JSON)</button>
+    <button id="bReset" class="danger">Hapus save</button>
+  </div>
+
+  <h2>Log event</h2>
+  <div id="log"></div>
+
+  <h2>Matriks uji (isi setelah menjalankan di tiap browser)</h2>
+  <ol>
+    <li><b>Refresh:</b> tekan F5, Ctrl+R, Ctrl+Shift+R, dan tombol di atas. Tipe navigasi harus "reload" dan angka refresh bertambah satu.</li>
+    <li><b>Enter di address bar:</b> catat tipe yang muncul (browser berbeda-beda).</li>
+    <li><b>Pindah tab:</b> pindah ke tab lain 5 detik, kembali. "Kali pergi" +1 dan total waktu bertambah.</li>
+    <li><b>Kunjungan ulang:</b> tutup tab, buka lagi file/URL yang sama. "Kunjungan" +1 dan angka lain tetap.</li>
+    <li><b>Back:</b> buka halaman lain di tab ini, lalu tekan Back. Catat apakah "pageshow persisted" muncul di log. Ulangi dengan trik pushState aktif.</li>
+    <li><b>Pindah tab (≥ 3 detik) dan (&lt; 3 detik):</b> pergi 1–2 detik harus diabaikan, 3 detik atau lebih dihitung.</li>
+    <li><b>Ponsel (iOS Safari, Chrome Android):</b> buka lewat alamat jaringan lokal atau GitHub Pages. Uji tombol reload, tarik-untuk-refresh, kunci layar 5 detik, ganti aplikasi, dan gestur Back. Catat apakah "pageshow persisted" muncul, dan apakah save masih ada setelah menutup lalu membuka ulang browser.</li>
+    <li><b>Mode privat/incognito:</b> storage harus tetap berfungsi selama sesi, atau jatuh ke mode memori (tidak crash).</li>
+    <li><b>Hapus data situs:</b> game harus kembali ke state awal tanpa error.</li>
+  </ol>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const KEY = 'dr_spike_save';
+  const $ = id => document.getElementById(id);
+  const fresh = () => ({ v:1, firstSeen:Date.now(), lastSeen:Date.now(), visits:0, reloads:0, backCount:0, awayCount:0, awayTotalMs:0 });
+
+  // ---- storage dengan fallback memori ----
+  let memory = null, storageOk = true;
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      const o = JSON.parse(raw);
+      return (o && o.v === 1) ? o : null;   // versi tidak cocok → dianggap kosong
+    } catch (e) { storageOk = false; return memory; }
+  }
+  function save(s) {
+    s.lastSeen = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(s)); }
+    catch (e) { storageOk = false; memory = s; }
+    render(s);
+  }
+
+  // ---- log ----
+  function log(msg, cls) {
+    const d = document.createElement('div');
+    const t = document.createElement('time');
+    t.textContent = new Date().toLocaleTimeString('id-ID');
+    const m = document.createElement('span');
+    if (cls) m.className = cls;
+    m.textContent = msg;
+    d.append(t, m);
+    $('log').prepend(d);
+  }
+
+  // ---- tipe navigasi ----
+  function navType() {
+    try {
+      const e = performance.getEntriesByType('navigation')[0];
+      if (e && e.type) return e.type;               // navigate | reload | back_forward | prerender
+    } catch (e) {}
+    try {                                           // fallback lama
+      const t = performance.navigation && performance.navigation.type;
+      return ({0:'navigate',1:'reload',2:'back_forward'})[t] || 'unknown';
+    } catch (e) { return 'unknown'; }
+  }
+
+  // ---- inisialisasi ----
+  const nav = navType();
+  let state = load();
+  const isRevisit = !!state;
+  if (!state) state = fresh();
+  if (nav === 'reload') state.reloads++;
+  else if (nav === 'back_forward') state.backCount++;
+  else state.visits++;                              // navigate = kunjungan baru
+  save(state);
+  log('Halaman dimuat. Tipe navigasi: ' + nav + (isRevisit ? ' (save lama ditemukan)' : ' (save baru)'), nav === 'reload' ? 'ok' : '');
+  if (!storageOk) log('localStorage tidak tersedia → mode memori', 'bad');
+  if (location.protocol === 'file:') log('Peringatan: dibuka lewat file://. Penyimpanan bisa tidak konsisten pada refresh cepat. Jalankan lewat server lokal (python3 -m http.server) atau GitHub Pages untuk hasil uji yang valid.', 'bad');
+
+  // ---- demo respons game ----
+  function respond(s) {
+    let main, sub = '';
+    if (s.reloads === 0) main = 'Halo. Selesaikan permainan ini. Jangan refresh.';
+    else if (s.reloads === 1) main = 'Kamu me-refresh. Aku ingat.';
+    else if (s.reloads < 4) main = 'Sudah ' + s.reloads + ' kali. Kenapa terus mengulang?';
+    else main = 'Jumlahnya ' + s.reloads + '. Dia juga berhenti di angka ini.';
+    if (s.visits > 1) sub = 'Ini kunjungan ke-' + s.visits + '. Kamu kembali.';
+    if (s.awayCount > 0) sub += (sub ? ' ' : '') + 'Kamu pernah pergi ' + s.awayCount + ' kali (total ' + Math.round(s.awayTotalMs/1000) + ' detik).';
+    $('game').firstChild.nodeValue = main;
+    $('gameSub').textContent = sub;
+  }
+
+  function render(s) {
+    $('sVisits').textContent = s.visits;
+    $('sReloads').textContent = s.reloads;
+    $('sBack').textContent = s.backCount;
+    $('sAway').textContent = s.awayCount;
+    $('sAwayMs').textContent = Math.round(s.awayTotalMs/1000) + ' d';
+    $('sNav').textContent = nav;
+    $('sStore').textContent = storageOk ? 'localStorage' : 'memori';
+    $('sStore').className = storageOk ? 'ok' : 'bad';
+    respond(s);
+  }
+  render(state);
+
+  // ---- visibility ----
+  const AWAY_MIN_MS = 3000;
+  let hiddenAt = null;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      hiddenAt = Date.now();
+      log('visibilitychange → hidden');
+    } else if (hiddenAt) {
+      const ms = Date.now() - hiddenAt; hiddenAt = null;
+      if (ms < AWAY_MIN_MS) {                       // ambang untuk ponsel: kunci layar/ganti aplikasi singkat diabaikan
+        log('visibilitychange → visible (pergi ' + (ms/1000).toFixed(1) + ' d, diabaikan: di bawah ambang 3 d)');
+        return;
+      }
+      state.awayCount++; state.awayTotalMs += ms;
+      save(state);
+      log('visibilitychange → visible (pergi ' + (ms/1000).toFixed(1) + ' d)', 'ok');
+    }
+  });
+
+  // ---- pageshow / bfcache ----
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) {
+      state.backCount++; save(state);
+      log('pageshow persisted=true (dipulihkan dari bfcache, kemungkinan Back)', 'ok');
+    }
+  });
+  window.addEventListener('pagehide', e => log('pagehide persisted=' + e.persisted));
+
+  // ---- uji Back dengan pushState ----
+  window.addEventListener('popstate', () => {
+    state.backCount++; save(state);
+    log('popstate terdeteksi (Back/Forward di dalam halaman)', 'ok');
+  });
+  $('bPush').addEventListener('click', () => {
+    history.pushState({ n: history.length }, '');
+    history.pushState({ n: history.length }, '');
+    log('pushState dipasang 2 entri. Tekan Back browser untuk menguji popstate.');
+  });
+
+  // ---- kontrol ----
+  $('bReload').addEventListener('click', () => { log('location.reload()'); location.reload(); });
+  $('bReset').addEventListener('click', () => {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    memory = null; state = fresh(); save(state);
+    log('Save dihapus.', 'bad');
+  });
+  $('bReport').addEventListener('click', async () => {
+    const report = {
+      userAgent: navigator.userAgent,
+      navType: nav, storage: storageOk ? 'localStorage' : 'memory',
+      state, time: new Date().toISOString()
+    };
+    const text = JSON.stringify(report, null, 2);
+    try { await navigator.clipboard.writeText(text); log('Laporan disalin ke clipboard.', 'ok'); }
+    catch (e) { log('Gagal menyalin; lihat console.', 'bad'); console.log(text); }
+  });
+})();
+</script>
+</body>
+</html>
