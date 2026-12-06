@@ -1,0 +1,440 @@
+{
+  "prologue": {
+    "svg": "assets/img/scenes/prologue-desk-far.svg",
+    "items": [
+      {
+        "id": "key",
+        "kind": "normal",
+        "cell": [
+          0,
+          2
+        ],
+        "text": "item.prologue.key"
+      },
+      {
+        "id": "pencil",
+        "kind": "normal",
+        "cell": [
+          1,
+          1
+        ],
+        "text": "item.prologue.pencil"
+      },
+      {
+        "id": "glasses",
+        "kind": "normal",
+        "cell": [
+          2,
+          2
+        ],
+        "text": "item.prologue.glasses"
+      }
+    ],
+    "meta": [
+      {
+        "when": "chapterStats.reloads >= 1",
+        "effect": {
+          "move": {
+            "item": "pencil",
+            "offset": [
+              -30,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ch1": {
+    "svg": "assets/img/scenes/ch1-desk.svg",
+    "items": [
+      {
+        "id": "note",
+        "kind": "trace",
+        "cell": [
+          0,
+          1
+        ],
+        "text": "item.ch1.note",
+        "trace": "T1",
+        "highlightOnRevisit": true
+      },
+      {
+        "id": "lamp",
+        "kind": "decoy",
+        "cell": [
+          2,
+          0
+        ],
+        "text": "item.ch1.lamp"
+      },
+      {
+        "id": "notebook",
+        "kind": "normal",
+        "cell": [
+          1,
+          1
+        ],
+        "text": "item.ch1.notebook"
+      },
+      {
+        "id": "ruler",
+        "kind": "decoy",
+        "cell": [
+          1,
+          2
+        ],
+        "text": "item.ch1.ruler"
+      },
+      {
+        "id": "glass",
+        "kind": "normal",
+        "cell": [
+          2,
+          2
+        ],
+        "text": "item.ch1.glass"
+      }
+    ],
+    "meta": [
+      {
+        "when": "chapterStats.reloads >= 1",
+        "effect": {
+          "move": {
+            "item": "glass",
+            "offset": [
+              20,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ch2": {
+    "svg": "assets/img/scenes/ch2-shelf.svg",
+    "items": [
+      {
+        "id": "redbook",
+        "kind": "trace",
+        "cell": [
+          0,
+          1
+        ],
+        "text": {
+          "default": "item.ch2.redbook.before",
+          "variants": [
+            {
+              "when": "chapterStats.reloads >= 1",
+              "key": "item.ch2.redbook.after"
+            }
+          ]
+        },
+        "trace": "T2",
+        "highlightOnRevisit": true
+      },
+      {
+        "id": "clock",
+        "kind": "decoy",
+        "cell": [
+          2,
+          0
+        ],
+        "text": "item.ch2.clock"
+      },
+      {
+        "id": "shoebox",
+        "kind": "normal",
+        "cell": [
+          1,
+          2
+        ],
+        "text": "item.ch2.shoebox"
+      },
+      {
+        "id": "plant",
+        "kind": "normal",
+        "cell": [
+          0,
+          0
+        ],
+        "text": "item.ch2.plant"
+      },
+      {
+        "id": "cassette",
+        "kind": "decoy",
+        "cell": [
+          2,
+          1
+        ],
+        "text": "item.ch2.cassette"
+      },
+      {
+        "id": "frame",
+        "kind": "normal",
+        "cell": [
+          1,
+          0
+        ],
+        "text": "item.ch2.frame"
+      }
+    ],
+    "meta": [
+      {
+        "when": "chapterStats.reloads >= 1",
+        "effect": {
+          "move": {
+            "item": "cassette",
+            "offset": [
+              40,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ch3": {
+    "svg": "assets/img/scenes/ch3-window.svg",
+    "items": [
+      {
+        "id": "mug",
+        "kind": "trace",
+        "cell": [
+          2,
+          2
+        ],
+        "text": {
+          "default": "item.ch3.mug.before",
+          "variants": [
+            {
+              "when": "visits >= 2",
+              "key": "item.ch3.mug.after"
+            }
+          ]
+        },
+        "trace": "T4",
+        "highlightOnRevisit": true
+      },
+      {
+        "id": "fog",
+        "kind": "trace",
+        "cell": [
+          1,
+          1
+        ],
+        "text": {
+          "default": "item.ch3.fog.before",
+          "variants": [
+            {
+              "when": "chapterStats.away >= 1",
+              "key": "item.ch3.fog.after"
+            }
+          ]
+        },
+        "trace": "T3",
+        "highlightOnRevisit": true
+      },
+      {
+        "id": "curtain",
+        "kind": "normal",
+        "cell": [
+          0,
+          1
+        ],
+        "text": "item.ch3.curtain"
+      },
+      {
+        "id": "bird",
+        "kind": "decoy",
+        "cell": [
+          0,
+          2
+        ],
+        "text": "item.ch3.bird"
+      },
+      {
+        "id": "wrench",
+        "kind": "decoy",
+        "cell": [
+          1,
+          2
+        ],
+        "text": "item.ch3.wrench"
+      },
+      {
+        "id": "cactus",
+        "kind": "normal",
+        "cell": [
+          2,
+          1
+        ],
+        "text": "item.ch3.cactus"
+      }
+    ],
+    "meta": [
+      {
+        "when": "chapterStats.reloads >= 1",
+        "effect": {
+          "move": {
+            "item": "curtain",
+            "offset": [
+              30,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ch4": {
+    "svg": "assets/img/scenes/ch4-wall.svg",
+    "items": [
+      {
+        "id": "calendar",
+        "kind": "trace",
+        "cell": [
+          0,
+          1
+        ],
+        "text": "item.ch4.calendar",
+        "trace": "T5",
+        "highlightOnRevisit": true
+      },
+      {
+        "id": "clock",
+        "kind": "normal",
+        "cell": [
+          1,
+          0
+        ],
+        "text": "item.ch4.clock"
+      },
+      {
+        "id": "poster",
+        "kind": "normal",
+        "cell": [
+          2,
+          1
+        ],
+        "text": "item.ch4.poster"
+      },
+      {
+        "id": "socket",
+        "kind": "decoy",
+        "cell": [
+          0,
+          2
+        ],
+        "text": "item.ch4.socket"
+      },
+      {
+        "id": "nail",
+        "kind": "decoy",
+        "cell": [
+          2,
+          0
+        ],
+        "text": "item.ch4.nail"
+      },
+      {
+        "id": "switch",
+        "kind": "decoy",
+        "cell": [
+          1,
+          2
+        ],
+        "text": "item.ch4.switch"
+      },
+      {
+        "id": "shadow",
+        "kind": "normal",
+        "cell": [
+          1,
+          1
+        ],
+        "text": "item.ch4.shadow"
+      }
+    ],
+    "meta": [
+      {
+        "when": "chapterStats.reloads >= 1",
+        "effect": {
+          "move": {
+            "item": "poster",
+            "offset": [
+              0,
+              -10
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ch5": {
+    "svg": "assets/img/scenes/ch5-door.svg",
+    "items": [
+      {
+        "id": "note",
+        "kind": "trace",
+        "cell": [
+          0,
+          1
+        ],
+        "text": "item.ch5.note",
+        "trace": "T6",
+        "highlightOnRevisit": true
+      },
+      {
+        "id": "handle",
+        "kind": "normal",
+        "cell": [
+          2,
+          1
+        ],
+        "text": "item.ch5.handle"
+      },
+      {
+        "id": "lock",
+        "kind": "decoy",
+        "cell": [
+          2,
+          2
+        ],
+        "text": "item.ch5.lock"
+      },
+      {
+        "id": "doormat",
+        "kind": "normal",
+        "cell": [
+          1,
+          2
+        ],
+        "text": "item.ch5.doormat"
+      },
+      {
+        "id": "peephole",
+        "kind": "normal",
+        "cell": [
+          1,
+          0
+        ],
+        "text": "item.ch5.peephole"
+      }
+    ],
+    "meta": [
+      {
+        "when": "chapterStats.reloads >= 1",
+        "effect": {
+          "move": {
+            "item": "doormat",
+            "offset": [
+              25,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DON'T REFRESH: Chapter 5, the door. Skeleton for M1 (B7).
+     Palette: background #10151d, warm gray #6c665f, cream #e6dcc6, accent #8a3a3a (accent only for what changes).
+     viewBox 1600x900. Grid guide: set display="inline" on #grid-guide to see the 3x3 cells.
+     Each item is <g id="item-ID"> with a transparent .hit rect (min 200x200 units = 44 px at 360 px width). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A closed door">
+<style>
+  .item { cursor: pointer; outline: none; }
+  .item .hit { fill: transparent; }
+  .item:hover *:not(.hit), .item:focus *:not(.hit) { filter: brightness(1.12); }
+  .item.trace-highlight *:not(.hit) { stroke: #8a3a3a; stroke-width: 4; }
+  .changed { fill: #8a3a3a; }
+</style>
+<rect x="0" y="0" width="1600" height="900" fill="#10151d" opacity="1" />
+<rect x="0" y="860" width="1600" height="40" fill="#6c665f" opacity="0.6" /><rect x="700" y="60" width="600" height="800" fill="#6c665f" opacity="0.55" stroke="#e6dcc6" stroke-opacity="0.35" stroke-width="6"/><rect x="740" y="110" width="240" height="330" fill="#e6dcc6" opacity="0.06" /><rect x="1020" y="110" width="240" height="330" fill="#e6dcc6" opacity="0.06" /><rect x="740" y="480" width="240" height="330" fill="#e6dcc6" opacity="0.06" /><rect x="1020" y="480" width="240" height="330" fill="#e6dcc6" opacity="0.06" />
+  <g id="item-peephole" class="item" data-item="peephole" tabindex="0" role="button" aria-label="peephole">
+    <circle cx="1000" cy="170" r="17" fill="#10151d" stroke="#e6dcc6" stroke-width="6"/><circle cx="1000" cy="170" r="6" fill="#e6dcc6" opacity="0.4"/>
+    <rect class="hit" x="900" y="70" width="200" height="200"/>
+  </g>
+  <g id="item-note" class="item" data-item="note" tabindex="0" role="button" aria-label="note">
+    <rect x="190" y="360" width="160" height="190" fill="#e6dcc6" opacity="1" /><rect x="210" y="392" width="120" height="8" fill="#10151d" opacity="0.55" /><rect x="210" y="420" width="96" height="8" fill="#10151d" opacity="0.45" /><rect x="246" y="338" width="28" height="26" fill="#6c665f" opacity="1" />
+    <rect class="hit" x="170" y="330" width="200" height="240"/>
+  </g>
+  <g id="item-handle" class="item" data-item="handle" tabindex="0" role="button" aria-label="handle">
+    <circle cx="1250" cy="480" r="30" fill="#e6dcc6" opacity="0.95"/><circle cx="1250" cy="480" r="14" fill="#10151d" opacity="0.2"/>
+    <rect class="hit" x="1150" y="380" width="200" height="200"/>
+  </g>
+  <g id="item-lock" class="item" data-item="lock" tabindex="0" role="button" aria-label="lock">
+    <rect x="1222" y="615" width="56" height="56" fill="#6c665f" opacity="0.98" stroke="#e6dcc6" stroke-width="3"/><rect x="1246" y="628" width="8" height="24" fill="#10151d" opacity="0.9" /><circle cx="1250" cy="634" r="7" fill="#10151d"/>
+    <rect class="hit" x="1150" y="540" width="200" height="200"/>
+  </g>
+  <g id="item-doormat" class="item" data-item="doormat" tabindex="0" role="button" aria-label="doormat">
+    <rect x="820" y="842" width="360" height="28" fill="#6c665f" opacity="0.95" /><rect x="840" y="848" width="14" height="6" fill="#10151d" opacity="0.3" /><rect x="872" y="848" width="14" height="6" fill="#10151d" opacity="0.3" /><rect x="904" y="848" width="14" height="6" fill="#10151d" opacity="0.3" /><rect x="936" y="848" width="14" height="6" fill="#10151d" opacity="0.3" /><rect x="968" y="848" width="14" height="6" fill="#10151d" opacity="0.3" /><rect x="1000" y="848" width="14" height="6" fill="#10151d" opacity="0.3" /><rect x="1032" y="848" width="14" height="6" fill="#10151d" opacity="0.3" /><rect x="1064" y="848" width="14" height="6" fill="#10151d" opacity="0.3" /><rect x="1096" y="848" width="14" height="6" fill="#10151d" opacity="0.3" /><rect x="1128" y="848" width="14" height="6" fill="#10151d" opacity="0.3" />
+    <rect class="hit" x="810" y="745" width="380" height="200"/>
+  </g>
+<g id="grid-guide" display="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 10"><line x1="533" y1="0" x2="533" y2="900"/><line x1="1067" y1="0" x2="1067" y2="900"/><line x1="0" y1="300" x2="1600" y2="300"/><line x1="0" y1="600" x2="1600" y2="600"/></g>
+</svg>
