@@ -1,41 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DON'T REFRESH: Chapter 2, the shelf. Skeleton for M1 (B7).
-     Palette: background #10151d, warm gray #6c665f, cream #e6dcc6, accent #8a3a3a (accent only for what changes).
-     viewBox 1600x900. Grid guide: set display="inline" on #grid-guide to see the 3x3 cells.
-     Each item is <g id="item-ID"> with a transparent .hit rect (min 200x200 units = 44 px at 360 px width). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A shelf with a few objects">
+<!-- ch2-shelf: AI-generated raster background + invisible hit areas (units 1600x900).
+     Each item is <g id="item-ID"> with a transparent .hit rect. .mark is the outline shown for highlightOnRevisit (accent red). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" role="img" aria-label="ch2-shelf">
 <style>
   .item { cursor: pointer; outline: none; }
   .item .hit { fill: transparent; }
-  .item:hover *:not(.hit), .item:focus *:not(.hit) { filter: brightness(1.12); }
-  .item.trace-highlight *:not(.hit) { stroke: #8a3a3a; stroke-width: 4; }
-  .changed { fill: #8a3a3a; }
+  .item .mark { fill: none; stroke: #8a3a3a; stroke-width: 5; opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .item.trace-highlight .mark { opacity: 1; }
+  .item:focus-visible .mark { opacity: .6; stroke: #e6dcc6; }
 </style>
-<rect x="0" y="0" width="1600" height="900" fill="#10151d" opacity="1" />
-<rect x="80" y="60" width="20" height="830" fill="#6c665f" opacity="0.8" /><rect x="1500" y="60" width="20" height="830" fill="#6c665f" opacity="0.8" /><rect x="100" y="60" width="1400" height="830" fill="#0c1016" opacity="0.7" /><rect x="100" y="300" width="1400" height="16" fill="#6c665f" opacity="0.9" /><rect x="100" y="600" width="1400" height="16" fill="#6c665f" opacity="0.9" /><rect x="100" y="860" width="1400" height="16" fill="#6c665f" opacity="0.9" /><rect x="190" y="505" width="52" height="95" fill="#6c665f" opacity="0.6" /><rect x="300" y="515" width="44" height="85" fill="#6c665f" opacity="0.5" /><rect x="350" y="525" width="40" height="75" fill="#6c665f" opacity="0.4" /><rect x="430" y="505" width="40" height="95" fill="#6c665f" opacity="0.45" />
-  <g id="item-plant" class="item" data-item="plant" tabindex="0" role="button" aria-label="plant">
-    <polygon points="235,295 299,295 290,240 244,240" fill="#6c665f"/><ellipse cx="267" cy="190" rx="18" ry="48" fill="#e6dcc6" opacity="0.7"/><ellipse cx="240" cy="205" rx="14" ry="40" fill="#e6dcc6" opacity="0.55" transform="rotate(-28 240 205)"/><ellipse cx="294" cy="205" rx="14" ry="40" fill="#e6dcc6" opacity="0.55" transform="rotate(28 294 205)"/>
-    <rect class="hit" x="167" y="85" width="200" height="230"/>
+<image href="ch2-shelf.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+  <g id="item-plant" class="item normal" tabindex="0" role="button" aria-label="plant">
+    <rect class="mark" x="286" y="107" width="227" height="263" rx="10"/>
+    <rect class="hit" x="285" y="105" width="230" height="270"/>
   </g>
-  <g id="item-frame" class="item" data-item="frame" tabindex="0" role="button" aria-label="frame">
-    <rect x="730" y="150" width="140" height="140" fill="none" stroke="#e6dcc6" stroke-width="9"/><rect x="745" y="165" width="110" height="110" fill="#e6dcc6" opacity="0.07" /><line x1="800" y1="290" x2="830" y2="250" stroke="#e6dcc6" stroke-width="5"/>
-    <rect class="hit" x="690" y="105" width="220" height="220"/>
+  <g id="item-redbook" class="item trace" tabindex="0" role="button" aria-label="redbook">
+    <rect class="mark" x="755" y="109" width="79" height="263" rx="10"/>
+    <rect class="hit" x="694" y="100" width="200" height="280"/>
   </g>
-  <g id="item-clock" class="item" data-item="clock" tabindex="0" role="button" aria-label="clock">
-    <circle cx="1333" cy="235" r="62" fill="#e6dcc6" opacity="0.9"/><circle cx="1333" cy="235" r="50" fill="#10151d" opacity="0.15"/><circle cx="1295" cy="168" r="16" fill="#6c665f"/><circle cx="1371" cy="168" r="16" fill="#6c665f"/><line x1="1333" y1="235" x2="1299" y2="234" stroke="#10151d" stroke-width="7" stroke-linecap="round"/><line x1="1333" y1="235" x2="1353" y2="191" stroke="#10151d" stroke-width="4" stroke-linecap="round"/><line x1="1300" y1="292" x2="1290" y2="298" stroke="#e6dcc6" stroke-width="6"/><line x1="1366" y1="292" x2="1376" y2="298" stroke="#e6dcc6" stroke-width="6"/>
-    <rect class="hit" x="1233" y="120" width="200" height="220"/>
+  <g id="item-clock" class="item decoy" tabindex="0" role="button" aria-label="clock">
+    <rect class="mark" x="1099" y="193" width="194" height="179" rx="10"/>
+    <rect class="hit" x="1095" y="185" width="200" height="200"/>
   </g>
-  <g id="item-redbook" class="item" data-item="redbook" tabindex="0" role="button" aria-label="redbook">
-    <rect x="240" y="482" width="56" height="113" fill="#8a3a3a" opacity="1" /><rect x="240" y="482" width="8" height="113" fill="#10151d" opacity="0.35" /><rect x="252" y="510" width="32" height="6" fill="#e6dcc6" opacity="0.6" /><rect x="252" y="524" width="32" height="4" fill="#e6dcc6" opacity="0.4" />
-    <rect class="hit" x="167" y="440" width="200" height="200"/>
+  <g id="item-frame" class="item normal" tabindex="0" role="button" aria-label="frame">
+    <rect class="mark" x="372" y="434" width="266" height="218" rx="10"/>
+    <rect class="hit" x="375" y="435" width="260" height="215"/>
   </g>
-  <g id="item-cassette" class="item" data-item="cassette" tabindex="0" role="button" aria-label="cassette">
-    <rect x="1268" y="520" width="130" height="82" fill="#e6dcc6" opacity="0.85" /><rect x="1288" y="532" width="90" height="28" fill="#10151d" opacity="0.7" /><circle cx="1312" cy="546" r="9" fill="#e6dcc6" opacity="0.8"/><circle cx="1354" cy="546" r="9" fill="#e6dcc6" opacity="0.8"/><rect x="1300" y="574" width="66" height="16" fill="#10151d" opacity="0.35" />
-    <rect class="hit" x="1233" y="460" width="200" height="200"/>
+  <g id="item-shoebox" class="item normal" tabindex="0" role="button" aria-label="shoebox">
+    <rect class="mark" x="898" y="472" width="356" height="182" rx="10"/>
+    <rect class="hit" x="900" y="475" width="350" height="180"/>
   </g>
-  <g id="item-shoebox" class="item" data-item="shoebox" tabindex="0" role="button" aria-label="shoebox">
-    <rect x="690" y="774" width="220" height="82" fill="#6c665f" opacity="0.95" /><rect x="680" y="762" width="240" height="20" fill="#e6dcc6" opacity="0.55" />
-    <rect class="hit" x="670" y="710" width="260" height="200"/>
+  <g id="item-cassette" class="item decoy" tabindex="0" role="button" aria-label="cassette">
+    <rect class="mark" x="1029" y="727" width="176" height="119" rx="10"/>
+    <rect class="hit" x="1015" y="700" width="200" height="170"/>
   </g>
-<g id="grid-guide" display="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 10"><line x1="533" y1="0" x2="533" y2="900"/><line x1="1067" y1="0" x2="1067" y2="900"/><line x1="0" y1="300" x2="1600" y2="300"/><line x1="0" y1="600" x2="1600" y2="600"/></g>
 </svg>

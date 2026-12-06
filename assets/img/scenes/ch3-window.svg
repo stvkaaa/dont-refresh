@@ -1,41 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DON'T REFRESH: Chapter 3, the window. Skeleton for M1 (B7).
-     Palette: background #10151d, warm gray #6c665f, cream #e6dcc6, accent #8a3a3a (accent only for what changes).
-     viewBox 1600x900. Grid guide: set display="inline" on #grid-guide to see the 3x3 cells.
-     Each item is <g id="item-ID"> with a transparent .hit rect (min 200x200 units = 44 px at 360 px width). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A window with a sill">
+<!-- ch3-window: AI-generated raster background + invisible hit areas (units 1600x900).
+     Each item is <g id="item-ID"> with a transparent .hit rect. .mark is the outline shown for highlightOnRevisit (accent red). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" role="img" aria-label="ch3-window">
 <style>
   .item { cursor: pointer; outline: none; }
   .item .hit { fill: transparent; }
-  .item:hover *:not(.hit), .item:focus *:not(.hit) { filter: brightness(1.12); }
-  .item.trace-highlight *:not(.hit) { stroke: #8a3a3a; stroke-width: 4; }
-  .changed { fill: #8a3a3a; }
+  .item .mark { fill: none; stroke: #8a3a3a; stroke-width: 5; opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .item.trace-highlight .mark { opacity: 1; }
+  .item:focus-visible .mark { opacity: .6; stroke: #e6dcc6; }
 </style>
-<rect x="0" y="0" width="1600" height="900" fill="#10151d" opacity="1" />
-<polygon points="430,610 1170,610 1380,900 220,900" fill="#e6dcc6" opacity="0.05"/><rect x="430" y="70" width="740" height="540" fill="#e6dcc6" opacity="0.08" /><rect x="430" y="70" width="740" height="540" fill="none" stroke="#e6dcc6" stroke-width="14" opacity="0.8"/><line x1="800" y1="70" x2="800" y2="610" stroke="#e6dcc6" stroke-width="10" opacity="0.7"/><line x1="430" y1="340" x2="1170" y2="340" stroke="#e6dcc6" stroke-width="10" opacity="0.7"/><rect x="60" y="640" width="1480" height="40" fill="#6c665f" opacity="0.85" /><rect x="1250" y="545" width="170" height="12" fill="#6c665f" opacity="0.9" />
-  <g id="item-curtain" class="item" data-item="curtain" tabindex="0" role="button" aria-label="curtain">
-    <polygon points="150,40 420,40 390,640 150,640" fill="#6c665f" opacity="0.75"/><line x1="215" y1="40" x2="203" y2="640" stroke="#10151d" stroke-width="5" opacity="0.5"/><line x1="280" y1="40" x2="268" y2="640" stroke="#10151d" stroke-width="5" opacity="0.5"/><line x1="345" y1="40" x2="333" y2="640" stroke="#10151d" stroke-width="5" opacity="0.5"/>
-    <rect class="hit" x="135" y="40" width="300" height="620"/>
+<image href="ch3-window.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+  <g id="item-curtain" class="item normal" tabindex="0" role="button" aria-label="curtain">
+    <rect class="mark" x="99" y="-6" width="232" height="912" rx="10"/>
+    <rect class="hit" x="100" y="0" width="390" height="900"/>
   </g>
-  <g id="item-fog" class="item" data-item="fog" tabindex="0" role="button" aria-label="fog">
-    <rect x="640" y="365" width="320" height="205" fill="#e6dcc6" opacity="0.2" rx="34"/>
-    <rect class="hit" x="630" y="350" width="340" height="230"/>
+  <g id="item-bird" class="item decoy" tabindex="0" role="button" aria-label="bird">
+    <rect class="mark" x="1195" y="183" width="134" height="112" rx="10"/>
+    <rect class="hit" x="1175" y="165" width="200" height="200"/>
   </g>
-  <g id="item-cactus" class="item" data-item="cactus" tabindex="0" role="button" aria-label="cactus">
-    <rect x="1300" y="500" width="66" height="45" fill="#6c665f" opacity="0.95" /><rect x="1316" y="400" width="34" height="100" rx="17" fill="#e6dcc6" opacity="0.7"/><rect x="1286" y="430" width="22" height="50" rx="11" fill="#e6dcc6" opacity="0.7"/><rect x="1358" y="420" width="22" height="55" rx="11" fill="#e6dcc6" opacity="0.7"/>
-    <rect class="hit" x="1233" y="350" width="200" height="240"/>
+  <g id="item-fog" class="item trace" tabindex="0" role="button" aria-label="fog">
+    <rect class="mark" x="492" y="319" width="644" height="299" rx="10"/>
+    <rect class="hit" x="500" y="325" width="630" height="290"/>
   </g>
-  <g id="item-bird" class="item" data-item="bird" tabindex="0" role="button" aria-label="bird">
-    <polygon points="215,636 330,636 300,590 262,560 230,590" fill="#e6dcc6" opacity="0.9"/><polygon points="262,560 300,520 300,590" fill="#e6dcc6" opacity="0.6"/><polygon points="215,636 190,600 230,590" fill="#e6dcc6" opacity="0.75"/>
-    <rect class="hit" x="165" y="490" width="200" height="200"/>
+  <g id="item-cactus" class="item normal" tabindex="0" role="button" aria-label="cactus">
+    <rect class="mark" x="654" y="611" width="132" height="184" rx="10"/>
+    <rect class="hit" x="615" y="610" width="210" height="205"/>
   </g>
-  <g id="item-wrench" class="item" data-item="wrench" tabindex="0" role="button" aria-label="wrench">
-    <rect x="700" y="612" width="200" height="22" fill="#e6dcc6" opacity="0.88" rx="8"/><circle cx="700" cy="623" r="24" fill="none" stroke="#e6dcc6" stroke-width="12" stroke-dasharray="110 40"/>
-    <rect class="hit" x="670" y="500" width="260" height="200"/>
+  <g id="item-wrench" class="item decoy" tabindex="0" role="button" aria-label="wrench">
+    <rect class="mark" x="860" y="728" width="270" height="72" rx="10"/>
+    <rect class="hit" x="850" y="665" width="290" height="150"/>
   </g>
-  <g id="item-mug" class="item" data-item="mug" tabindex="0" role="button" aria-label="mug">
-    <rect x="1290" y="570" width="90" height="66" fill="#e6dcc6" opacity="1" /><path d="M1380 586 q36 6 0 36" fill="none" stroke="#e6dcc6" stroke-width="9"/><rect x="1298" y="578" width="74" height="8" fill="#10151d" opacity="0.15" />
-    <rect class="hit" x="1235" y="500" width="200" height="200"/>
+  <g id="item-mug" class="item trace" tabindex="0" role="button" aria-label="mug">
+    <rect class="mark" x="1185" y="654" width="178" height="154" rx="10"/>
+    <rect class="hit" x="1170" y="640" width="210" height="200"/>
   </g>
-<g id="grid-guide" display="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 10"><line x1="533" y1="0" x2="533" y2="900"/><line x1="1067" y1="0" x2="1067" y2="900"/><line x1="0" y1="300" x2="1600" y2="300"/><line x1="0" y1="600" x2="1600" y2="600"/></g>
 </svg>

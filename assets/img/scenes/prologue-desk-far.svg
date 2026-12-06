@@ -1,29 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DON'T REFRESH: Prologue, the desk from far away. Skeleton for M1 (B7).
-     Palette: background #10151d, warm gray #6c665f, cream #e6dcc6, accent #8a3a3a (accent only for what changes).
-     viewBox 1600x900. Grid guide: set display="inline" on #grid-guide to see the 3x3 cells.
-     Each item is <g id="item-ID"> with a transparent .hit rect (min 200x200 units = 44 px at 360 px width). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A small desk seen from far away">
+<!-- prologue-desk-far: AI-generated raster background + invisible hit areas (units 1600x900).
+     Each item is <g id="item-ID"> with a transparent .hit rect. .mark is the outline shown for highlightOnRevisit (accent red). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" role="img" aria-label="prologue-desk-far">
 <style>
   .item { cursor: pointer; outline: none; }
   .item .hit { fill: transparent; }
-  .item:hover *:not(.hit), .item:focus *:not(.hit) { filter: brightness(1.12); }
-  .item.trace-highlight *:not(.hit) { stroke: #8a3a3a; stroke-width: 4; }
-  .changed { fill: #8a3a3a; }
+  .item .mark { fill: none; stroke: #8a3a3a; stroke-width: 5; opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .item.trace-highlight .mark { opacity: 1; }
+  .item:focus-visible .mark { opacity: .6; stroke: #e6dcc6; }
 </style>
-<rect x="0" y="0" width="1600" height="900" fill="#10151d" opacity="1" />
-<rect x="300" y="560" width="1000" height="150" fill="#6c665f" opacity="0.5" /><rect x="300" y="708" width="1000" height="16" fill="#6c665f" opacity="0.85" /><rect x="0" y="800" width="1600" height="100" fill="#10151d" opacity="1" /><line x1="300" y1="560" x2="1300" y2="560" stroke="#e6dcc6" stroke-opacity="0.18" stroke-width="2"/><polygon points="900,0 1600,0 1600,500 1100,500" fill="#e6dcc6" opacity="0.05"/>
-  <g id="item-key" class="item" data-item="key" tabindex="0" role="button" aria-label="key">
-    <circle cx="400" cy="640" r="26" fill="none" stroke="#e6dcc6" stroke-width="8"/><rect x="426" y="636" width="92" height="9" fill="#e6dcc6" opacity="1" /><rect x="490" y="645" width="9" height="22" fill="#e6dcc6" opacity="1" /><rect x="506" y="645" width="9" height="16" fill="#e6dcc6" opacity="1" />
-    <rect class="hit" x="360" y="540" width="200" height="200"/>
+<image href="prologue-desk-far.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+  <g id="item-key" class="item normal" tabindex="0" role="button" aria-label="key">
+    <rect class="mark" x="1035" y="110" width="204" height="69" rx="10"/>
+    <rect class="hit" x="1037" y="30" width="200" height="200"/>
   </g>
-  <g id="item-pencil" class="item" data-item="pencil" tabindex="0" role="button" aria-label="pencil">
-    <rect x="760" y="540" width="80" height="72" fill="#6c665f" opacity="0.95" /><line x1="795" y1="548" x2="835" y2="440" stroke="#e6dcc6" stroke-width="14" stroke-linecap="round"/><polygon points="829,452 841,456 838,424" fill="#e6dcc6" opacity="0.6"/>
-    <rect class="hit" x="700" y="420" width="200" height="200"/>
+  <g id="item-pencil" class="item normal" tabindex="0" role="button" aria-label="pencil">
+    <rect class="mark" x="715" y="201" width="257" height="40" rx="10"/>
+    <rect class="hit" x="743" y="121" width="200" height="200"/>
   </g>
-  <g id="item-glasses" class="item" data-item="glasses" tabindex="0" role="button" aria-label="glasses">
-    <circle cx="1130" cy="650" r="36" fill="none" stroke="#e6dcc6" stroke-width="6"/><circle cx="1226" cy="650" r="36" fill="none" stroke="#e6dcc6" stroke-width="6" stroke-dasharray="30 24"/><line x1="1166" y1="650" x2="1190" y2="650" stroke="#e6dcc6" stroke-width="6"/><line x1="1094" y1="646" x2="1060" y2="628" stroke="#e6dcc6" stroke-width="5"/><circle cx="1130" cy="650" r="30" fill="#e6dcc6" opacity="0.15"/>
-    <rect class="hit" x="1050" y="550" width="200" height="200"/>
+  <g id="item-glasses" class="item normal" tabindex="0" role="button" aria-label="glasses">
+    <rect class="mark" x="1031" y="251" width="289" height="109" rx="10"/>
+    <rect class="hit" x="1030" y="232" width="290" height="200"/>
   </g>
-<g id="grid-guide" display="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 10"><line x1="533" y1="0" x2="533" y2="900"/><line x1="1067" y1="0" x2="1067" y2="900"/><line x1="0" y1="300" x2="1600" y2="300"/><line x1="0" y1="600" x2="1600" y2="600"/></g>
 </svg>

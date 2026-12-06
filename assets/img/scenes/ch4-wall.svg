@@ -1,45 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DON'T REFRESH: Chapter 4, the wall. Skeleton for M1 (B7).
-     Palette: background #10151d, warm gray #6c665f, cream #e6dcc6, accent #8a3a3a (accent only for what changes).
-     viewBox 1600x900. Grid guide: set display="inline" on #grid-guide to see the 3x3 cells.
-     Each item is <g id="item-ID"> with a transparent .hit rect (min 200x200 units = 44 px at 360 px width). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A bare wall with a few objects">
+<!-- ch4-wall: AI-generated raster background + invisible hit areas (units 1600x900).
+     Each item is <g id="item-ID"> with a transparent .hit rect. .mark is the outline shown for highlightOnRevisit (accent red). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" role="img" aria-label="ch4-wall">
 <style>
   .item { cursor: pointer; outline: none; }
   .item .hit { fill: transparent; }
-  .item:hover *:not(.hit), .item:focus *:not(.hit) { filter: brightness(1.12); }
-  .item.trace-highlight *:not(.hit) { stroke: #8a3a3a; stroke-width: 4; }
-  .changed { fill: #8a3a3a; }
+  .item .mark { fill: none; stroke: #8a3a3a; stroke-width: 5; opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .item.trace-highlight .mark { opacity: 1; }
+  .item:focus-visible .mark { opacity: .6; stroke: #e6dcc6; }
 </style>
-<rect x="0" y="0" width="1600" height="900" fill="#10151d" opacity="1" />
-<rect x="0" y="860" width="1600" height="40" fill="#6c665f" opacity="0.7" /><rect x="0" y="858" width="1600" height="3" fill="#e6dcc6" opacity="0.15" />
-  <g id="item-calendar" class="item" data-item="calendar" tabindex="0" role="button" aria-label="calendar">
-    <rect x="170" y="310" width="200" height="280" fill="#e6dcc6" opacity="0.92" /><rect x="170" y="310" width="200" height="46" fill="#6c665f" opacity="0.9" /><rect x="184" y="378" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="210" y="378" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="236" y="378" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="262" y="378" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="288" y="378" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="314" y="378" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="340" y="378" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="184" y="418" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="210" y="418" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="236" y="418" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="262" y="418" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="288" y="418" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="314" y="418" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="340" y="418" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="184" y="458" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="210" y="458" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="236" y="458" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="262" y="458" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="288" y="458" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="314" y="458" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="340" y="458" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="184" y="498" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="210" y="498" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="236" y="498" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="262" y="498" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="288" y="498" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="314" y="498" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="340" y="498" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="184" y="538" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="210" y="538" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="236" y="538" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="262" y="538" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="288" y="538" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="314" y="538" width="18" height="28" fill="#10151d" opacity="0.14" /><rect x="340" y="538" width="18" height="28" fill="#10151d" opacity="0.14" /><line x1="184" y1="378" x2="202" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="202" y1="378" x2="184" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="210" y1="378" x2="228" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="228" y1="378" x2="210" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="236" y1="378" x2="254" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="254" y1="378" x2="236" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="262" y1="378" x2="280" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="280" y1="378" x2="262" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="288" y1="378" x2="306" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="306" y1="378" x2="288" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="314" y1="378" x2="332" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="332" y1="378" x2="314" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="340" y1="378" x2="358" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/><line x1="358" y1="378" x2="340" y2="406" stroke="#10151d" stroke-width="3" opacity="0.8"/>
-    <rect class="hit" x="147" y="290" width="240" height="320"/>
+<image href="ch4-wall.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+  <g id="item-nail" class="item decoy" tabindex="0" role="button" aria-label="nail">
+    <rect class="mark" x="224" y="90" width="39" height="55" rx="10"/>
+    <rect class="hit" x="143" y="17" width="200" height="200"/>
   </g>
-  <g id="item-clock" class="item" data-item="clock" tabindex="0" role="button" aria-label="clock">
-    <circle cx="800" cy="150" r="90" fill="#e6dcc6" opacity="0.9"/><line x1="800" y1="72" x2="800" y2="80" stroke="#10151d" stroke-width="4"/><line x1="839" y1="82" x2="835" y2="89" stroke="#10151d" stroke-width="4"/><line x1="868" y1="111" x2="861" y2="115" stroke="#10151d" stroke-width="4"/><line x1="878" y1="150" x2="870" y2="150" stroke="#10151d" stroke-width="4"/><line x1="868" y1="189" x2="861" y2="185" stroke="#10151d" stroke-width="4"/><line x1="839" y1="218" x2="835" y2="211" stroke="#10151d" stroke-width="4"/><line x1="800" y1="228" x2="800" y2="220" stroke="#10151d" stroke-width="4"/><line x1="761" y1="218" x2="765" y2="211" stroke="#10151d" stroke-width="4"/><line x1="732" y1="189" x2="739" y2="185" stroke="#10151d" stroke-width="4"/><line x1="722" y1="150" x2="730" y2="150" stroke="#10151d" stroke-width="4"/><line x1="732" y1="111" x2="739" y2="115" stroke="#10151d" stroke-width="4"/><line x1="761" y1="82" x2="765" y2="89" stroke="#10151d" stroke-width="4"/><line x1="800" y1="150" x2="754" y2="148" stroke="#10151d" stroke-width="8" stroke-linecap="round"/><line x1="800" y1="150" x2="827" y2="90" stroke="#10151d" stroke-width="5" stroke-linecap="round"/>
-    <rect class="hit" x="700" y="50" width="200" height="200"/>
+  <g id="item-calendar" class="item trace" tabindex="0" role="button" aria-label="calendar">
+    <rect class="mark" x="621" y="47" width="356" height="299" rx="10"/>
+    <rect class="hit" x="627" y="53" width="344" height="287"/>
   </g>
-  <g id="item-poster" class="item" data-item="poster" tabindex="0" role="button" aria-label="poster">
-    <rect x="1220" y="300" width="230" height="300" fill="#e6dcc6" opacity="0.14" stroke="#e6dcc6" stroke-opacity="0.6" stroke-width="4"/><polygon points="1235,560 1300,440 1350,520 1400,420 1435,560" fill="#6c665f" opacity="0.9"/><rect x="1235" y="540" width="200" height="20" fill="#e6dcc6" opacity="0.25" />
-    <rect class="hit" x="1205" y="285" width="260" height="330"/>
+  <g id="item-socket" class="item decoy" tabindex="0" role="button" aria-label="socket">
+    <rect class="mark" x="1272" y="69" width="151" height="150" rx="10"/>
+    <rect class="hit" x="1245" y="40" width="200" height="200"/>
   </g>
-  <g id="item-socket" class="item" data-item="socket" tabindex="0" role="button" aria-label="socket">
-    <rect x="235" y="745" width="64" height="90" fill="#e6dcc6" opacity="0.8" /><rect x="251" y="770" width="8" height="18" fill="#10151d" opacity="0.8" /><rect x="275" y="770" width="8" height="18" fill="#10151d" opacity="0.8" /><circle cx="267" cy="808" r="6" fill="#10151d" opacity="0.8"/>
-    <rect class="hit" x="167" y="690" width="200" height="200"/>
+  <g id="item-clock" class="item normal" tabindex="0" role="button" aria-label="clock">
+    <rect class="mark" x="174" y="324" width="270" height="270" rx="10"/>
+    <rect class="hit" x="175" y="325" width="270" height="270"/>
   </g>
-  <g id="item-nail" class="item" data-item="nail" tabindex="0" role="button" aria-label="nail">
-    <rect x="1270" y="90" width="130" height="130" fill="#e6dcc6" opacity="0.05" stroke="#e6dcc6" stroke-opacity="0.12" stroke-width="3"/><circle cx="1333" cy="150" r="9" fill="#e6dcc6" opacity="0.9"/><polygon points="1329,156 1337,156 1334,178" fill="#6c665f"/>
-    <rect class="hit" x="1233" y="50" width="200" height="200"/>
+  <g id="item-shadow" class="item normal" tabindex="0" role="button" aria-label="shadow">
+    <rect class="mark" x="664" y="372" width="471" height="285" rx="10"/>
+    <rect class="hit" x="680" y="350" width="440" height="265"/>
   </g>
-  <g id="item-switch" class="item" data-item="switch" tabindex="0" role="button" aria-label="switch">
-    <rect x="770" y="740" width="60" height="100" fill="#e6dcc6" opacity="0.8" /><rect x="790" y="760" width="20" height="36" fill="#6c665f" opacity="0.95" />
-    <rect class="hit" x="700" y="690" width="200" height="200"/>
+  <g id="item-switch" class="item decoy" tabindex="0" role="button" aria-label="switch">
+    <rect class="mark" x="1260" y="440" width="116" height="173" rx="10"/>
+    <rect class="hit" x="1240" y="430" width="200" height="200"/>
   </g>
-  <g id="item-shadow" class="item" data-item="shadow" tabindex="0" role="button" aria-label="shadow">
-    <path fill-rule="evenodd" fill="#000" opacity="0.38" d="M700 380 h200 v170 h-200 z M730 410 v110 h140 v-110 z"/>
-    <rect class="hit" x="680" y="350" width="240" height="230"/>
+  <g id="item-poster" class="item normal" tabindex="0" role="button" aria-label="poster">
+    <rect class="mark" x="606" y="613" width="395" height="273" rx="10"/>
+    <rect class="hit" x="612" y="619" width="383" height="261"/>
   </g>
-<g id="grid-guide" display="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 10"><line x1="533" y1="0" x2="533" y2="900"/><line x1="1067" y1="0" x2="1067" y2="900"/><line x1="0" y1="300" x2="1600" y2="300"/><line x1="0" y1="600" x2="1600" y2="600"/></g>
 </svg>
